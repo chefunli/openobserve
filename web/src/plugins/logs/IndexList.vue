@@ -94,7 +94,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         :wrap-cells="searchObj.meta.resultGrid.wrapCells"
         class="field-table full-height"
         :class="{ 'loading-fields': searchObj.loadingStream }"
-        :class="{ 'loading-fields': searchObj.loadingStream }"
         id="fieldList"
         :rows-per-page-options="[]"
       >
@@ -735,6 +734,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
               :disable="scope.isLastPage"
               @click="scope.lastPage"
             />
+            </div>
           </div>
           <div
             class="q-ml-xs text-right"
