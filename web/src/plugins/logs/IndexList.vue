@@ -94,6 +94,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         :wrap-cells="searchObj.meta.resultGrid.wrapCells"
         class="field-table full-height"
         :class="{ 'loading-fields': searchObj.loadingStream }"
+        :class="{ 'loading-fields': searchObj.loadingStream }"
         id="fieldList"
         :rows-per-page-options="[]"
       >
@@ -680,63 +681,83 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 }}
               </q-tooltip>
 
-              <!-- First page button -->
-              <q-btn
-                data-test="logs-page-fields-list-pagination-firstpage-button"
-                icon="fast_rewind"
-                color="primary"
-                flat
-                :disable="scope.isFirstPage"
-                @click="scope.firstPage"
-                class="pagination-nav-btn"
-                aria-label="First page"
-              />
+            <q-btn
+              data-test="logs-page-fields-list-pagination-firstpage-button"
+              v-if="scope.pagesNumber > 2"
+              icon="skip_previous"
+              color="grey-8"
+              round
+              dense
+              flat
+              :disable="scope.isFirstPage"
+              @click="scope.firstPage"
+            />
 
-              <!-- Page number buttons (3 at a time) -->
-              <template v-for="page in getPageNumbers(scope.pagination.page, scope.pagesNumber)" :key="page">
-                <q-btn
-                  flat
-                  :data-test="`logs-page-fields-list-pagination-page-${page}-button`"
-                  :class="[
-                    'pagination-page-btn',
-                    scope.pagination.page === page ? 'pagination-page-active' : ''
-                  ]"
-                  @click="setPage(page)"
-                  >{{ page }}</q-btn
-                >
-              </template>
+            <q-btn
+              data-test="logs-page-fields-list-pagination-previouspage-button"
+              icon="fast_rewind"
+              color="grey-8"
+              round
+              dense
+              flat
+              :disable="scope.isFirstPage"
+              @click="scope.prevPage"
+            />
 
-              <!-- Last page button -->
-              <q-btn
-                data-test="logs-page-fields-list-pagination-lastpage-button"
-                icon="fast_forward"
-                color="primary"
-                flat
-                :disable="scope.isLastPage"
-                @click="scope.lastPage"
-                class="pagination-nav-btn"
-                aria-label="Last page"
-              />
-            </div>
-            <div class="field-list-reset">
-              <q-icon
-                name="restart_alt"
-                data-test="logs-page-fields-list-reset-icon"
-                class="cursor-pointer reset-icon"
-                @click="resetSelectedFileds"
-              />
-              <q-tooltip
-                data-test="logs-page-fields-list-reset-tooltip"
-                anchor="center left"
-                self="center right"
-                max-width="300px"
-                class="text-body2"
-              >
-                <span class="text-bold" color="white">{{
-                  t("search.resetFields")
-                }}</span>
-              </q-tooltip>
-            </div>
+            <q-btn
+              round
+              data-test="logs-page-fields-list-pagination-message-button"
+              dense
+              flat
+              class="text text-caption text-regular"
+              >{{ scope.pagination.page }}/{{ scope.pagesNumber }}</q-btn
+            >
+
+            <q-btn
+              data-test="logs-page-fields-list-pagination-nextpage-button"
+              icon="fast_forward"
+              color="grey-8"
+              round
+              dense
+              flat
+              :disable="scope.isLastPage"
+              @click="scope.nextPage"
+            />
+
+            <q-btn
+              data-test="logs-page-fields-list-pagination-lastpage-button"
+              v-if="scope.pagesNumber > 2"
+              icon="skip_next"
+              color="grey-8"
+              round
+              dense
+              flat
+              :disable="scope.isLastPage"
+              @click="scope.lastPage"
+            />
+          </div>
+          <div
+            class="q-ml-xs text-right"
+            :class="scope.pagesNumber > 1 ? 'col-1' : 'col'"
+          >
+            <q-icon
+              name="restart_alt"
+              size="21px"
+              data-test="logs-page-fields-list-reset-icon"
+              class="cursor-pointer"
+              @click="resetSelectedFileds"
+            />
+            <q-tooltip
+              data-test="logs-page-fields-list-reset-tooltip"
+              anchor="center right"
+              self="center left"
+              max-width="300px"
+              class="text-body2"
+            >
+              <span class="text-bold" color="white">{{
+                t("search.resetFields")
+              }}</span>
+            </q-tooltip>
           </div>
         </template>
       </q-table>
